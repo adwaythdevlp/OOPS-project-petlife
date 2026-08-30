@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Register - Pet Adoption System')}"></head>
+<body class="bg-light">
+
+    <nav th:replace="~{layout/base :: navbar}"></nav>
+    <div th:replace="~{layout/base :: alerts}"></div>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card card-custom p-4 p-md-5 bg-white">
+                    <div class="text-center mb-4">
+                        <div class="bg-secondary text-white d-inline-flex p-3 rounded-circle mb-3">
+                            <i class="bi bi-person-plus-fill fs-3"></i>
+                        </div>
+                        <h3 class="fw-bold">Create Account</h3>
+                        <p class="text-muted">Join our community as a Pet Owner/Shelter or Adopter</p>
+                    </div>
+
+                    <form th:action="@{/register}" method="post">
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-semibold">Full Name / Shelter Name</label>
+                            <input type="text" class="form-control rounded-pill px-3 py-2" id="name" name="name" required placeholder="John Doe">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold">Email Address</label>
+                            <input type="email" class="form-control rounded-pill px-3 py-2" id="email" name="email" required placeholder="john@example.com">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label fw-semibold">Phone Number</label>
+                            <input type="tel" class="form-control rounded-pill px-3 py-2" id="phone" name="phone" required placeholder="+1 555-0199">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label fw-semibold">Password</label>
+                            <input type="password" class="form-control rounded-pill px-3 py-2" id="password" name="password" required placeholder="••••••••">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold d-block">Select Role</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <input type="radio" class="btn-check" name="role" id="roleAdopter" value="ADOPTER" checked>
+                                    <label class="btn btn-outline-primary w-100 py-2 rounded-3 text-center" for="roleAdopter">
+                                        <i class="bi bi-heart me-1"></i> Adopter
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <input type="radio" class="btn-check" name="role" id="roleOwner" value="OWNER">
+                                    <label class="btn btn-outline-success w-100 py-2 rounded-3 text-center" for="roleOwner">
+                                        <i class="bi bi-house-door me-1"></i> Pet Owner / Shelter
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary rounded-pill w-100 py-2.5 fw-bold fs-6 mb-3">Register Account</button>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <p class="text-muted mb-0">Already have an account? <a href="/login" class="text-primary fw-bold text-decoration-none">Sign in here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Manage Users - Admin Panel')}"></head>
+<body class="bg-light">
+
+    <nav th:replace="~{layout/base :: navbar}"></nav>
+    <div th:replace="~{layout/base :: alerts}"></div>
+
+    <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Manage Registered Users</h2>
+                <p class="text-muted mb-0">View, search, or delete user accounts across the system</p>
+            </div>
+            <a href="/admin/dashboard" class="btn btn-outline-secondary rounded-pill px-4">Back to Dashboard</a>
+        </div>
+
+        <div class="card card-custom bg-white p-4 p-md-5">
+            <!-- Search User Bar -->
+            <form th:action="@{/admin/users}" method="get" class="row g-2 mb-4">
+                <div class="col-md-9">
+                    <input type="text" name="query" class="form-control rounded-pill px-4" placeholder="Search user by name or email..." th:value="${query}">
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary rounded-pill w-100 fw-bold"><i class="bi bi-search me-1"></i> Search</button>
+                </div>
+            </form>
+
+            <div class="table-responsive" th:if="${!#lists.isEmpty(users)}">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="u : ${users}">
+                            <td th:text="${u.id}">1</td>
+                            <td class="fw-bold text-dark" th:text="${u.name}">User Name</td>
+                            <td th:text="${u.email}">email@example.com</td>
+                            <td class="small" th:text="${u.phone}">+123456789</td>
+                            <td>
+                                <span th:if="${u.role == T(com.petadoption.model.Role).ADMIN}" class="badge bg-danger">ADMIN</span>
+                                <span th:if="${u.role == T(com.petadoption.model.Role).OWNER}" class="badge bg-success">OWNER</span>
+                                <span th:if="${u.role == T(com.petadoption.model.Role).ADOPTER}" class="badge bg-primary">ADOPTER</span>
+                            </td>
+                            <td>
+                                <form th:if="${u.role != T(com.petadoption.model.Role).ADMIN}" th:action="@{'/admin/users/' + ${u.id} + '/delete'}" method="post" onsubmit="return confirm('Delete this user account?');">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3"><i class="bi bi-trash"></i> Delete</button>
+                                </form>
+                                <span th:if="${u.role == T(com.petadoption.model.Role).ADMIN}" class="text-muted small">Protected</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div th:if="${#lists.isEmpty(users)}" class="text-center py-4 text-muted">
+                No users found matching your search query.
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>

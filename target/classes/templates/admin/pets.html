@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Manage Pets - Admin Panel')}"></head>
+<body class="bg-light">
+
+    <nav th:replace="~{layout/base :: navbar}"></nav>
+    <div th:replace="~{layout/base :: alerts}"></div>
+
+    <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Manage System Pets</h2>
+                <p class="text-muted mb-0">Approve pending listings, view status, or delete pet entries</p>
+            </div>
+            <a href="/admin/dashboard" class="btn btn-outline-secondary rounded-pill px-4">Back to Dashboard</a>
+        </div>
+
+        <div class="card card-custom bg-white p-4 p-md-5">
+            <div class="table-responsive" th:if="${!#lists.isEmpty(pets)}">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Pet</th>
+                            <th>Species</th>
+                            <th>Owner</th>
+                            <th>Approval Status</th>
+                            <th>Adoption Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="pet : ${pets}">
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img th:src="${pet.photoPath}" class="rounded-circle object-fit-cover" style="width: 40px; height: 40px;" th:alt="${pet.name}">
+                                    <a th:href="@{'/pets/' + ${pet.id}}" class="fw-bold text-decoration-none text-dark" th:text="${pet.name}">Pet Name</a>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-secondary" th:text="${pet.species}">Species</span></td>
+                            <td th:text="${pet.owner.name}">Owner Name</td>
+                            <td>
+                                <span th:if="${pet.approvalStatus == T(com.petadoption.model.ApprovalStatus).APPROVED}" class="badge bg-success">APPROVED</span>
+                                <span th:if="${pet.approvalStatus == T(com.petadoption.model.ApprovalStatus).PENDING_APPROVAL}" class="badge bg-warning text-dark">PENDING</span>
+                                <span th:if="${pet.approvalStatus == T(com.petadoption.model.ApprovalStatus).REJECTED}" class="badge bg-danger">REJECTED</span>
+                            </td>
+                            <td>
+                                <span th:if="${pet.status == T(com.petadoption.model.PetStatus).AVAILABLE}" class="badge bg-primary">AVAILABLE</span>
+                                <span th:if="${pet.status == T(com.petadoption.model.PetStatus).ADOPTED}" class="badge bg-success">ADOPTED</span>
+                            </td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    <form th:if="${pet.approvalStatus == T(com.petadoption.model.ApprovalStatus).PENDING_APPROVAL}" th:action="@{'/admin/pets/' + ${pet.id} + '/approve'}" method="post">
+                                        <button type="submit" class="btn btn-success btn-sm rounded-pill px-3 fw-bold">Approve</button>
+                                    </form>
+                                    <form th:action="@{'/admin/pets/' + ${pet.id} + '/delete'}" method="post" onsubmit="return confirm('Delete this pet entry?');">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div th:if="${#lists.isEmpty(pets)}" class="text-center py-4 text-muted">
+                No pets currently exist in the database.
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{layout/base :: footer}"></footer>
+</body>
+</html>
