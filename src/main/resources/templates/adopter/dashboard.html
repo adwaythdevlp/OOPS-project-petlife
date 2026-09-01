@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout/base :: head('Adopter Dashboard')}"></head>
-<body class="bg-light">
+<head th:replace="~{layout/base :: head('Adopter Dashboard - PetLife')}"></head>
+<body>
 
     <nav th:replace="~{layout/base :: navbar}"></nav>
     <div th:replace="~{layout/base :: alerts}"></div>
@@ -9,15 +9,17 @@
     <div class="container my-5">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h2 class="fw-bold mb-1">Adopter Dashboard</h2>
-                <p class="text-muted mb-0">Welcome back, <strong th:text="${adopter.name}">Adopter</strong>! Manage your adoption applications & reviews.</p>
+                <h2 class="font-heading fw-bold mb-1">Adopter Dashboard</h2>
+                <p class="text-muted mb-0">Welcome back, <strong th:text="${adopter.name}">Adopter</strong>! Track your requests and leave reviews for your adopted companions. 🐾</p>
             </div>
-            <a href="/pets" class="btn btn-primary rounded-pill px-4"><i class="bi bi-search me-1"></i> Browse Pets</a>
+            <a href="/pets" class="btn btn-coral"><i class="bi bi-search me-1"></i> Browse Pets</a>
         </div>
 
         <!-- Section 1: My Submitted Adoption Requests -->
-        <div class="card card-custom bg-white p-4 p-md-5 mb-5">
-            <h4 class="fw-bold mb-4"><i class="bi bi-send-check-fill text-primary me-2"></i>My Adoption Requests (<span th:text="${#lists.size(requests)}">0</span>)</h4>
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-4 p-md-5 mb-5">
+            <h4 class="font-heading fw-bold mb-4 d-flex align-items-center gap-2">
+                <i class="bi bi-send-check-fill" style="color: var(--primary-coral);"></i> My Adoption Applications (<span th:text="${#lists.size(requests)}">0</span>)
+            </h4>
             
             <div class="table-responsive" th:if="${!#lists.isEmpty(requests)}">
                 <table class="table table-hover align-middle">
@@ -34,54 +36,58 @@
                         <tr th:each="req : ${requests}">
                             <td>
                                 <a th:href="@{'/pets/' + ${req.pet.id}}" class="fw-bold text-decoration-none text-dark d-flex align-items-center gap-2">
-                                    <img th:src="${req.pet.photoPath}" class="rounded-circle object-fit-cover" style="width: 40px; height: 40px;" th:alt="${req.pet.name}">
+                                    <img th:src="${req.pet.photoPath}" class="rounded-circle object-fit-cover" style="width: 42px; height: 42px;" th:alt="${req.pet.name}">
                                     <span th:text="${req.pet.name}">Pet Name</span>
                                 </a>
                             </td>
-                            <td><span class="badge bg-secondary" th:text="${req.pet.species}">Species</span></td>
+                            <td><span class="species-badge position-static" th:text="${req.pet.species}">Species</span></td>
                             <td th:text="${#temporals.format(req.requestDate, 'yyyy-MM-dd HH:mm')}">Date</td>
                             <td class="text-secondary small" style="max-width: 250px;" th:text="${req.message}">Message</td>
                             <td>
-                                <span th:if="${req.status == T(com.petadoption.model.RequestStatus).PENDING}" class="badge bg-warning text-dark px-3 py-2 rounded-pill">PENDING</span>
-                                <span th:if="${req.status == T(com.petadoption.model.RequestStatus).APPROVED}" class="badge bg-success px-3 py-2 rounded-pill">APPROVED</span>
-                                <span th:if="${req.status == T(com.petadoption.model.RequestStatus).REJECTED}" class="badge bg-danger px-3 py-2 rounded-pill">REJECTED</span>
+                                <span th:if="${req.status == T(com.petadoption.model.RequestStatus).PENDING}" class="status-badge-pending">PENDING</span>
+                                <span th:if="${req.status == T(com.petadoption.model.RequestStatus).APPROVED}" class="status-badge-available">APPROVED</span>
+                                <span th:if="${req.status == T(com.petadoption.model.RequestStatus).REJECTED}" class="status-badge-adopted">REJECTED</span>
                             </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
-            <div th:if="${#lists.isEmpty(requests)}" class="text-center py-4 text-muted">
-                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
-                You have not submitted any adoption requests yet. <a href="/pets" class="text-primary font-weight-bold">Browse available pets</a> to apply!
+            <div th:if="${#lists.isEmpty(requests)}" class="empty-state">
+                <i class="bi bi-inbox empty-state-icon"></i>
+                <h5 class="font-heading fw-bold">No submitted adoption requests yet</h5>
+                <p class="text-muted mb-3">Browse our available pets to find your companion and apply today!</p>
+                <a href="/pets" class="btn btn-outline-coral">Browse Available Pets 🐾</a>
             </div>
         </div>
 
         <!-- Section 2: Approved / Adopted Pets & Leave Review Form -->
-        <div class="card card-custom bg-white p-4 p-md-5">
-            <h4 class="fw-bold mb-4"><i class="bi bi-house-heart-fill text-success me-2"></i>My Adopted Pets & Reviews</h4>
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-4 p-md-5">
+            <h4 class="font-heading fw-bold mb-4 d-flex align-items-center gap-2">
+                <i class="bi bi-house-heart-fill text-success"></i> My Adopted Companions &amp; Reviews
+            </h4>
 
             <div class="row g-4" th:if="${!#lists.isEmpty(approvedRequests)}">
                 <div th:each="req : ${approvedRequests}" class="col-md-6">
-                    <div class="card border rounded-4 p-3 bg-light">
+                    <div class="card border-0 rounded-4 p-4" style="background-color: var(--secondary-teal-light);">
                         <div class="d-flex align-items-center gap-3 mb-3">
                             <img th:src="${req.pet.photoPath}" class="rounded-4 object-fit-cover" style="width: 80px; height: 80px;" th:alt="${req.pet.name}">
                             <div>
-                                <h5 class="fw-bold mb-1" th:text="${req.pet.name}">Pet Name</h5>
-                                <span class="badge bg-success mb-1">Adopted!</span>
+                                <h5 class="font-heading fw-bold mb-1" th:text="${req.pet.name}">Pet Name</h5>
+                                <span class="status-badge-available mb-1">Adopted! 🐾</span>
                                 <p class="small text-muted mb-0">Owner: <span th:text="${req.pet.owner.name}">Owner Name</span></p>
                             </div>
                         </div>
 
                         <!-- Review Form for this Adopted Pet -->
-                        <div class="bg-white p-3 rounded-3 border">
-                            <h6 class="fw-bold mb-2"><i class="bi bi-star-fill text-warning me-1"></i>Leave a Review for <span th:text="${req.pet.name}">Pet</span></h6>
+                        <div class="bg-white p-3 rounded-4 shadow-sm">
+                            <h6 class="font-heading fw-bold mb-2"><i class="bi bi-star-fill text-warning me-1"></i>Leave a Review for <span th:text="${req.pet.name}">Pet</span></h6>
                             <form th:action="@{/adopter/review}" method="post">
                                 <input type="hidden" name="petId" th:value="${req.pet.id}">
                                 
                                 <div class="mb-2">
-                                    <label class="form-label small fw-semibold">Rating</label>
-                                    <select name="rating" class="form-select form-select-sm rounded-3" required>
+                                    <label class="form-label small fw-bold">Rating</label>
+                                    <select name="rating" class="form-select form-select-sm" required>
                                         <option value="5">★★★★★ (5 Stars - Excellent)</option>
                                         <option value="4">★★★★☆ (4 Stars - Great)</option>
                                         <option value="3">★★★☆☆ (3 Stars - Good)</option>
@@ -90,20 +96,22 @@
                                     </select>
                                 </div>
 
-                                <div class="mb-2">
-                                    <label class="form-label small fw-semibold">Comment</label>
-                                    <textarea name="comment" class="form-control form-control-sm rounded-3" rows="2" placeholder="Share your experience adopting and caring for this pet..." required></textarea>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold">Comment</label>
+                                    <textarea name="comment" class="form-control form-control-sm" rows="2" placeholder="Share your experience adopting and caring for this pet..." required></textarea>
                                 </div>
 
-                                <button type="submit" class="btn btn-success btn-sm rounded-pill w-100 fw-bold">Submit Review</button>
+                                <button type="submit" class="btn btn-teal btn-sm w-100">Submit Review 🐾</button>
                             </form>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div th:if="${#lists.isEmpty(approvedRequests)}" class="text-center py-4 text-muted">
-                <p class="mb-0">No approved adoptions yet. Once an owner approves your request, your pet will appear here for reviews!</p>
+            <div th:if="${#lists.isEmpty(approvedRequests)}" class="empty-state">
+                <i class="bi bi-emoji-smile empty-state-icon"></i>
+                <h5 class="font-heading fw-bold">No approved adoptions yet</h5>
+                <p class="text-muted mb-0">Once a pet owner approves your application, your adopted pet will appear here so you can post a review! 🐾</p>
             </div>
         </div>
     </div>

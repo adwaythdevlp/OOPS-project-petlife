@@ -11,20 +11,26 @@
         <div class="row g-4">
             <!-- Left Column: Pet Image & Quick Stats -->
             <div class="col-lg-5">
-                <div class="card card-custom bg-white p-3">
-                    <img th:src="${pet.photoPath}" class="w-100 rounded-4 object-fit-cover mb-3" style="height: 380px;" th:alt="${pet.name}">
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-3">
+                    <div class="position-relative rounded-4 overflow-hidden mb-3" style="height: 380px; background-color: var(--primary-coral-light);">
+                        <img th:src="${pet.photoPath}" class="w-100 h-100 object-fit-cover" th:alt="${pet.name}">
+                        <span class="species-badge fs-6 px-3 py-1" th:text="${pet.species}">Species</span>
+                    </div>
                     <div class="d-flex justify-content-between align-items-center px-2">
-                        <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill" th:text="${pet.species}">Species</span>
-                        <span class="badge bg-success fs-6 px-3 py-2 rounded-pill" th:text="${pet.status}">Status</span>
+                        <span class="fw-bold" style="color: var(--secondary-teal);" th:text="${pet.breed}">Breed</span>
+                        <span th:class="${pet.status == T(com.petadoption.model.PetStatus).AVAILABLE ? 'status-badge-available' : (pet.status == T(com.petadoption.model.PetStatus).PENDING ? 'status-badge-pending' : 'status-badge-adopted')}" 
+                              th:text="${pet.status}">Status</span>
                     </div>
                 </div>
 
                 <!-- Owner Contact Info Card -->
-                <div class="card card-custom bg-white p-4 mt-4">
-                    <h5 class="fw-bold mb-3"><i class="bi bi-person-badge-fill me-2 text-primary"></i>Listed By</h5>
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-4 mt-4">
+                    <h5 class="font-heading fw-bold mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-person-badge-fill" style="color: var(--primary-coral);"></i> Listed By
+                    </h5>
                     <div class="d-flex align-items-center gap-3">
-                        <div class="bg-primary-subtle text-primary p-3 rounded-circle fw-bold">
-                            <i class="bi bi-house-door-fill fs-4"></i>
+                        <div class="rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background-color: var(--primary-coral-light);">
+                            <i class="bi bi-house-door-fill fs-4" style="color: var(--primary-coral);"></i>
                         </div>
                         <div>
                             <h6 class="fw-bold mb-0" th:text="${pet.owner.name}">Owner Name</h6>
@@ -37,45 +43,45 @@
 
             <!-- Right Column: Full Details, Polymorphic Species Info, Adoption Request -->
             <div class="col-lg-7">
-                <div class="card card-custom bg-white p-4 p-md-5">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h1 class="fw-bold display-5 mb-0" th:text="${pet.name}">Pet Name</h1>
-                        <span class="fs-5 fw-semibold text-muted" th:text="${pet.age + ' Years Old'}">Age</span>
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-4 p-md-5">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h1 class="font-heading fw-bold display-5 mb-0" th:text="${pet.name}">Pet Name</h1>
+                        <span class="fs-5 fw-bold text-muted" th:text="${pet.age + ' Years Old'}">Age</span>
                     </div>
 
-                    <p class="text-muted fs-5 mb-4"><i class="bi bi-geo-alt-fill text-danger me-1"></i> <span th:text="${pet.location}">Location</span></p>
+                    <p class="text-muted fs-5 mb-4"><i class="bi bi-geo-alt-fill me-1" style="color: var(--primary-coral);"></i> <span th:text="${pet.location}">Location</span></p>
 
                     <!-- Polymorphic Species Info Box -->
-                    <div class="alert alert-primary rounded-4 border-0 p-3 mb-4">
-                        <h6 class="fw-bold mb-1"><i class="bi bi-info-circle-fill me-2"></i>Species Specific Information (OOP Polymorphism)</h6>
-                        <p class="mb-0 fw-medium text-dark" th:text="${speciesInfo}">Species info string</p>
+                    <div class="alert rounded-4 border-0 p-3 mb-4" style="background-color: var(--secondary-teal-light); color: var(--secondary-teal-hover);">
+                        <h6 class="font-heading fw-bold mb-1"><i class="bi bi-info-circle-fill me-2"></i>Species-Specific Info (`displayPetInfo()`)</h6>
+                        <p class="mb-0 fw-bold text-dark" th:text="${speciesInfo}">Species info string</p>
                     </div>
 
-                    <h5 class="fw-bold mb-2">About <span th:text="${pet.name}">Pet</span></h5>
+                    <h5 class="font-heading fw-bold mb-2">About <span th:text="${pet.name}">Pet</span></h5>
                     <p class="text-secondary mb-4" style="line-height: 1.7;" th:text="${pet.description}">Pet description details...</p>
 
                     <div class="row g-3 mb-4">
                         <div class="col-6 col-md-3">
-                            <div class="p-3 bg-light rounded-3 text-center">
+                            <div class="p-3 bg-light rounded-4 text-center">
                                 <span class="small text-muted d-block mb-1">Breed</span>
                                 <strong class="text-dark" th:text="${pet.breed}">Breed</strong>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
-                            <div class="p-3 bg-light rounded-3 text-center">
+                            <div class="p-3 bg-light rounded-4 text-center">
                                 <span class="small text-muted d-block mb-1">Gender</span>
                                 <strong class="text-dark" th:text="${pet.gender}">Gender</strong>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
-                            <div class="p-3 bg-light rounded-3 text-center">
+                            <div class="p-3 bg-light rounded-4 text-center">
                                 <span class="small text-muted d-block mb-1">Vaccination</span>
                                 <strong class="text-dark" th:text="${pet.vaccinationStatus}">Status</strong>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
-                            <div class="p-3 bg-light rounded-3 text-center">
-                                <span class="small text-muted d-block mb-1">Status</span>
+                            <div class="p-3 bg-light rounded-4 text-center">
+                                <span class="small text-muted d-block mb-1">Availability</span>
                                 <strong class="text-success" th:text="${pet.status}">AVAILABLE</strong>
                             </div>
                         </div>
@@ -84,24 +90,26 @@
                     <!-- Adoption Request Action Button / Form -->
                     <div class="border-top pt-4">
                         <div th:if="${canRequestAdoption}">
-                            <h5 class="fw-bold mb-3"><i class="bi bi-heart-fill text-danger me-2"></i>Apply to Adopt <span th:text="${pet.name}">Pet</span></h5>
+                            <h5 class="font-heading fw-bold mb-3 d-flex align-items-center gap-2">
+                                <i class="bi bi-heart-fill" style="color: var(--primary-coral);"></i> Apply to Adopt <span th:text="${pet.name}">Pet</span>
+                            </h5>
                             <form th:action="@{'/pets/' + ${pet.id} + '/request'}" method="post">
                                 <div class="mb-3">
-                                    <label for="message" class="form-label fw-semibold">Message for the Pet Owner</label>
-                                    <textarea class="form-control rounded-3" id="message" name="message" rows="3" required placeholder="Introduce yourself, your living environment, and why you want to adopt..."></textarea>
+                                    <label for="message" class="form-label fw-bold">Message for the Pet Owner</label>
+                                    <textarea class="form-control" id="message" name="message" rows="3" required placeholder="Introduce yourself, your home environment, and why you'd be a great match for this pet... 🐾"></textarea>
                                 </div>
-                                <button type="submit" class="btn btn-primary rounded-pill px-5 py-2.5 fw-bold"><i class="bi bi-send-fill me-1"></i> Submit Adoption Request</button>
+                                <button type="submit" class="btn btn-coral py-2.5 px-5">Submit Adoption Request 🐾</button>
                             </form>
                         </div>
 
                         <div th:if="${!canRequestAdoption}">
-                            <div sec:authorize="isAnonymous()" class="alert alert-warning rounded-4 mb-0 d-flex justify-content-between align-items-center">
-                                <span>Want to adopt <strong th:text="${pet.name}">Pet</strong>? Log in as an Adopter to submit a request.</span>
-                                <a href="/login" class="btn btn-warning rounded-pill px-4 fw-bold">Log In</a>
+                            <div sec:authorize="isAnonymous()" class="alert rounded-4 border-0 mb-0 d-flex justify-content-between align-items-center p-3" style="background-color: var(--accent-amber-light);">
+                                <span class="fw-bold">Want to adopt <strong th:text="${pet.name}">Pet</strong>? Log in as an Adopter to apply! 🐾</span>
+                                <a href="/login" class="btn btn-coral px-4">Log In</a>
                             </div>
 
                             <div sec:authorize="isAuthenticated()" th:if="${pet.status != T(com.petadoption.model.PetStatus).AVAILABLE}">
-                                <div class="alert alert-secondary rounded-4 mb-0">
+                                <div class="alert alert-secondary rounded-4 mb-0 border-0">
                                     <i class="bi bi-info-circle-fill me-2"></i> This pet is currently not available for adoption (<span th:text="${pet.status}">STATUS</span>).
                                 </div>
                             </div>
@@ -112,13 +120,15 @@
         </div>
 
         <!-- Vaccination & Care Records Table -->
-        <div class="card card-custom bg-white p-4 p-md-5 mt-4">
-            <h4 class="fw-bold mb-3"><i class="bi bi-clipboard2-pulse-fill text-success me-2"></i>Vaccination & Medical Records</h4>
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-4 p-md-5 mt-4">
+            <h4 class="font-heading fw-bold mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-clipboard2-pulse-fill" style="color: var(--secondary-teal);"></i> Care &amp; Vaccination Records
+            </h4>
             <div class="table-responsive" th:if="${!#lists.isEmpty(pet.vaccinationRecords)}">
                 <table class="table table-hover align-middle">
                     <thead class="table-light">
                         <tr>
-                            <th>Vaccine Name</th>
+                            <th>Vaccine / Care Item</th>
                             <th>Date Administered</th>
                             <th>Next Due Date</th>
                             <th>Notes</th>
@@ -126,7 +136,7 @@
                     </thead>
                     <tbody>
                         <tr th:each="record : ${pet.vaccinationRecords}">
-                            <td class="fw-semibold text-primary" th:text="${record.vaccineName}">Vaccine</td>
+                            <td class="fw-bold" style="color: var(--primary-coral);" th:text="${record.vaccineName}">Vaccine</td>
                             <td th:text="${record.dateGiven}">2026-01-01</td>
                             <td th:text="${record.nextDueDate != null ? record.nextDueDate : 'N/A'}">2027-01-01</td>
                             <td th:text="${record.notes}">Routine booster</td>
@@ -140,15 +150,17 @@
         </div>
 
         <!-- Reviews & Testimonials Section -->
-        <div class="card card-custom bg-white p-4 p-md-5 mt-4">
-            <h4 class="fw-bold mb-4"><i class="bi bi-star-fill text-warning me-2"></i>Adopter Reviews (<span th:text="${#lists.size(reviews)}">0</span>)</h4>
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-4 p-md-5 mt-4">
+            <h4 class="font-heading fw-bold mb-4 d-flex align-items-center gap-2">
+                <i class="bi bi-star-fill text-warning"></i> Adopter Reviews (<span th:text="${#lists.size(reviews)}">0</span>)
+            </h4>
             
             <div class="row g-3" th:if="${!#lists.isEmpty(reviews)}">
                 <div th:each="review : ${reviews}" class="col-md-6">
-                    <div class="p-3 bg-light rounded-4 h-100">
+                    <div class="p-4 bg-light rounded-4 h-100">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <strong class="text-dark" th:text="${review.adopter.name}">Adopter Name</strong>
-                            <div class="text-warning">
+                            <strong class="text-dark font-heading fs-6" th:text="${review.adopter.name}">Adopter Name</strong>
+                            <div class="text-warning fs-6">
                                 <span th:each="star : ${#numbers.sequence(1, review.rating)}">★</span>
                             </div>
                         </div>

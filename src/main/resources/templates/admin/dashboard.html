@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout/base :: head('Admin Control Panel - PetCare')}"></head>
-<body class="bg-light">
+<head th:replace="~{layout/base :: head('Admin Control Panel - PetLife')}"></head>
+<body>
 
     <nav th:replace="~{layout/base :: navbar}"></nav>
     <div th:replace="~{layout/base :: alerts}"></div>
@@ -9,76 +9,88 @@
     <div class="container my-5">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h2 class="fw-bold mb-1">System Administration Panel</h2>
-                <p class="text-muted mb-0">Overview of system stats, pending approvals, and user accounts</p>
+                <h2 class="font-heading fw-bold mb-1">System Administration Panel</h2>
+                <p class="text-muted mb-0">Overview of system stats, pending pet approvals, and user management. 🐾</p>
             </div>
             <div class="d-flex gap-2">
-                <a href="/admin/users" class="btn btn-outline-primary rounded-pill px-3"><i class="bi bi-people-fill me-1"></i> Users</a>
-                <a href="/admin/pets" class="btn btn-outline-success rounded-pill px-3"><i class="bi bi-card-list me-1"></i> All Pets</a>
-                <a href="/admin/requests" class="btn btn-outline-info rounded-pill px-3"><i class="bi bi-envelope-paper-fill me-1"></i> Requests</a>
+                <a href="/admin/users" class="btn btn-outline-coral"><i class="bi bi-people-fill me-1"></i> Users</a>
+                <a href="/admin/pets" class="btn btn-outline-teal"><i class="bi bi-card-list me-1"></i> All Pets</a>
+                <a href="/admin/requests" class="btn btn-coral"><i class="bi bi-envelope-paper-fill me-1"></i> Requests</a>
             </div>
         </div>
 
         <!-- System Stats Panel -->
         <div class="row g-4 mb-5">
             <div class="col-md-3">
-                <div class="card card-custom bg-white p-4 text-center">
-                    <i class="bi bi-heart-pulse-fill text-primary fs-2 mb-2"></i>
-                    <h3 class="fw-bold mb-0" th:text="${totalPets}">0</h3>
-                    <span class="small text-muted fw-semibold">Total Pets</span>
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-4 text-center">
+                    <div class="mx-auto rounded-circle p-3 mb-2" style="width: 50px; height: 50px; background-color: var(--primary-coral-light);">
+                        <i class="bi bi-heart-pulse-fill fs-3" style="color: var(--primary-coral);"></i>
+                    </div>
+                    <h3 class="font-heading fw-bold mb-0" th:text="${totalPets}">0</h3>
+                    <span class="small text-muted fw-bold">Total Pets</span>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card card-custom bg-white p-4 text-center">
-                    <i class="bi bi-house-heart-fill text-success fs-2 mb-2"></i>
-                    <h3 class="fw-bold mb-0" th:text="${totalAdopted}">0</h3>
-                    <span class="small text-muted fw-semibold">Total Adopted</span>
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-4 text-center">
+                    <div class="mx-auto rounded-circle p-3 mb-2" style="width: 50px; height: 50px; background-color: var(--secondary-teal-light);">
+                        <i class="bi bi-house-heart-fill fs-3" style="color: var(--secondary-teal);"></i>
+                    </div>
+                    <h3 class="font-heading fw-bold mb-0" th:text="${totalAdopted}">0</h3>
+                    <span class="small text-muted fw-bold">Total Adopted</span>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card card-custom bg-white p-4 text-center">
-                    <i class="bi bi-hourglass-split text-warning fs-2 mb-2"></i>
-                    <h3 class="fw-bold mb-0" th:text="${pendingPetApprovals}">0</h3>
-                    <span class="small text-muted fw-semibold">Pending Pet Approvals</span>
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-4 text-center">
+                    <div class="mx-auto rounded-circle p-3 mb-2" style="width: 50px; height: 50px; background-color: var(--accent-amber-light);">
+                        <i class="bi bi-hourglass-split fs-3" style="color: var(--accent-amber);"></i>
+                    </div>
+                    <h3 class="font-heading fw-bold mb-0" th:text="${pendingPetApprovals}">0</h3>
+                    <span class="small text-muted fw-bold">Pending Pet Approvals</span>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card card-custom bg-white p-4 text-center">
-                    <i class="bi bi-inbox-fill text-danger fs-2 mb-2"></i>
-                    <h3 class="fw-bold mb-0" th:text="${pendingAdoptionRequests}">0</h3>
-                    <span class="small text-muted fw-semibold">Pending Adoption Req.</span>
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-4 text-center">
+                    <div class="mx-auto rounded-circle p-3 mb-2" style="width: 50px; height: 50px; background-color: #FFEBE7;">
+                        <i class="bi bi-inbox-fill fs-3" style="color: var(--primary-coral);"></i>
+                    </div>
+                    <h3 class="font-heading fw-bold mb-0" th:text="${pendingAdoptionRequests}">0</h3>
+                    <span class="small text-muted fw-bold">Pending Adoption Reqs</span>
                 </div>
             </div>
         </div>
 
         <!-- Role Breakdown Bar -->
-        <div class="card card-custom bg-white p-4 mb-5">
-            <h5 class="fw-bold mb-3"><i class="bi bi-person-lines-fill text-primary me-2"></i>User Base Breakdown</h5>
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-4 mb-5">
+            <h5 class="font-heading fw-bold mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-person-lines-fill" style="color: var(--primary-coral);"></i> User Base Breakdown
+            </h5>
             <div class="row text-center g-3">
                 <div class="col-md-4">
-                    <div class="p-3 bg-light rounded-3">
-                        <span class="text-muted small d-block">Pet Owners / Shelters</span>
-                        <strong class="fs-4 text-success" th:text="${ownerCount}">0</strong>
+                    <div class="p-3 bg-light rounded-4">
+                        <span class="text-muted small d-block fw-bold">Pet Owners / Shelters</span>
+                        <strong class="fs-4 font-heading" style="color: var(--secondary-teal);" th:text="${ownerCount}">0</strong>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="p-3 bg-light rounded-3">
-                        <span class="text-muted small d-block">Adopters</span>
-                        <strong class="fs-4 text-primary" th:text="${adopterCount}">0</strong>
+                    <div class="p-3 bg-light rounded-4">
+                        <span class="text-muted small d-block fw-bold">Adopters</span>
+                        <strong class="fs-4 font-heading" style="color: var(--primary-coral);" th:text="${adopterCount}">0</strong>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="p-3 bg-light rounded-3">
-                        <span class="text-muted small d-block">Administrators</span>
-                        <strong class="fs-4 text-danger" th:text="${adminCount}">0</strong>
+                    <div class="p-3 bg-light rounded-4">
+                        <span class="text-muted small d-block fw-bold">Administrators</span>
+                        <strong class="fs-4 font-heading text-dark" th:text="${adminCount}">0</strong>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Pending Pet Listings Waiting For Admin Approval -->
-        <div class="card card-custom bg-white p-4 p-md-5">
-            <h4 class="fw-bold mb-4"><i class="bi bi-clock-history text-warning me-2"></i>Pending Pet Listings Awaiting Approval</h4>
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-4 p-md-5">
+            <h4 class="font-heading fw-bold mb-4 d-flex align-items-center gap-2">
+                <i class="bi bi-clock-history text-warning"></i> Pending Pet Listings Awaiting Approval
+            </h4>
 
             <div class="table-responsive" th:if="${!#lists.isEmpty(pendingPets)}">
                 <table class="table table-hover align-middle">
@@ -87,7 +99,7 @@
                             <th>Pet</th>
                             <th>Species</th>
                             <th>Owner / Shelter</th>
-                            <th>Breed & Location</th>
+                            <th>Breed &amp; Location</th>
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -95,20 +107,20 @@
                         <tr th:each="pet : ${pendingPets}">
                             <td>
                                 <div class="d-flex align-items-center gap-3">
-                                    <img th:src="${pet.photoPath}" class="rounded-circle object-fit-cover" style="width: 40px; height: 40px;" th:alt="${pet.name}">
+                                    <img th:src="${pet.photoPath}" class="rounded-circle object-fit-cover" style="width: 42px; height: 42px;" th:alt="${pet.name}">
                                     <span class="fw-bold text-dark" th:text="${pet.name}">Pet Name</span>
                                 </div>
                             </td>
-                            <td><span class="badge bg-secondary" th:text="${pet.species}">Species</span></td>
+                            <td><span class="species-badge position-static" th:text="${pet.species}">Species</span></td>
                             <td>
-                                <div class="fw-semibold" th:text="${pet.owner.name}">Owner Name</div>
+                                <div class="fw-bold" th:text="${pet.owner.name}">Owner Name</div>
                                 <div class="small text-muted" th:text="${pet.owner.email}">Email</div>
                             </td>
                             <td class="small" th:text="${pet.breed + ' • ' + pet.location}">Breed</td>
                             <td>
                                 <div class="d-flex gap-1">
                                     <form th:action="@{'/admin/pets/' + ${pet.id} + '/approve'}" method="post">
-                                        <button type="submit" class="btn btn-success btn-sm rounded-pill px-3 fw-bold">Approve</button>
+                                        <button type="submit" class="btn btn-teal btn-sm">Approve</button>
                                     </form>
                                     <form th:action="@{'/admin/pets/' + ${pet.id} + '/reject'}" method="post">
                                         <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">Reject</button>
@@ -120,9 +132,10 @@
                 </table>
             </div>
 
-            <div th:if="${#lists.isEmpty(pendingPets)}" class="text-center py-4 text-muted">
-                <i class="bi bi-check-circle-fill text-success fs-2 d-block mb-2"></i>
-                No pending pet listings requiring approval right now!
+            <div th:if="${#lists.isEmpty(pendingPets)}" class="empty-state">
+                <i class="bi bi-check-circle-fill text-success empty-state-icon"></i>
+                <h5 class="font-heading fw-bold">All pending listings reviewed!</h5>
+                <p class="text-muted mb-0">No pet listings waiting for admin approval right now. 🐾</p>
             </div>
         </div>
     </div>

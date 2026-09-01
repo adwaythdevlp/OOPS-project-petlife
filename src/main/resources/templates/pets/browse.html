@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout/base :: head('Browse Available Pets - PetCare')}"></head>
+<head th:replace="~{layout/base :: head('Browse Available Pets - PetLife')}"></head>
 <body>
 
     <nav th:replace="~{layout/base :: navbar}"></nav>
@@ -8,28 +8,30 @@
 
     <div class="container my-4">
         <!-- Search & Filter Card -->
-        <div class="card card-custom p-4 bg-white mb-5">
-            <h4 class="fw-bold mb-3"><i class="bi bi-funnel-fill text-primary me-2"></i>Filter Available Pets</h4>
+        <div class="card border-0 rounded-4 shadow-sm p-4 bg-white mb-5">
+            <h4 class="font-heading fw-bold mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-funnel-fill" style="color: var(--primary-coral);"></i> Filter Companions
+            </h4>
             <form th:action="@{/pets}" method="get" class="row g-3">
                 <div class="col-md-2">
-                    <label for="species" class="form-label small fw-semibold text-muted">Species</label>
-                    <select class="form-select rounded-3" id="species" name="species">
+                    <label for="species" class="form-label small fw-bold text-muted">Species</label>
+                    <select class="form-select" id="species" name="species">
                         <option value="">All Species</option>
-                        <option value="Dog" th:selected="${species == 'Dog'}">Dog</option>
-                        <option value="Cat" th:selected="${species == 'Cat'}">Cat</option>
-                        <option value="Rabbit" th:selected="${species == 'Rabbit'}">Rabbit</option>
-                        <option value="Bird" th:selected="${species == 'Bird'}">Bird</option>
+                        <option value="Dog" th:selected="${species == 'Dog'}">🐶 Dog</option>
+                        <option value="Cat" th:selected="${species == 'Cat'}">🐱 Cat</option>
+                        <option value="Rabbit" th:selected="${species == 'Rabbit'}">🐰 Rabbit</option>
+                        <option value="Bird" th:selected="${species == 'Bird'}">🦜 Bird</option>
                     </select>
                 </div>
                 
                 <div class="col-md-2">
-                    <label for="breed" class="form-label small fw-semibold text-muted">Breed</label>
-                    <input type="text" class="form-control rounded-3" id="breed" name="breed" th:value="${breed}" placeholder="e.g. Retriever">
+                    <label for="breed" class="form-label small fw-bold text-muted">Breed</label>
+                    <input type="text" class="form-control" id="breed" name="breed" th:value="${breed}" placeholder="e.g. Retriever">
                 </div>
 
                 <div class="col-md-2">
-                    <label for="gender" class="form-label small fw-semibold text-muted">Gender</label>
-                    <select class="form-select rounded-3" id="gender" name="gender">
+                    <label for="gender" class="form-label small fw-bold text-muted">Gender</label>
+                    <select class="form-select" id="gender" name="gender">
                         <option value="">Any Gender</option>
                         <option value="Male" th:selected="${gender == 'Male'}">Male</option>
                         <option value="Female" th:selected="${gender == 'Female'}">Female</option>
@@ -37,54 +39,56 @@
                 </div>
 
                 <div class="col-md-2">
-                    <label for="location" class="form-label small fw-semibold text-muted">Location</label>
-                    <input type="text" class="form-control rounded-3" id="location" name="location" th:value="${location}" placeholder="e.g. New York">
+                    <label for="location" class="form-label small fw-bold text-muted">Location</label>
+                    <input type="text" class="form-control" id="location" name="location" th:value="${location}" placeholder="e.g. New York">
                 </div>
 
                 <div class="col-md-2">
-                    <label for="maxAge" class="form-label small fw-semibold text-muted">Max Age (Years)</label>
-                    <input type="number" class="form-control rounded-3" id="maxAge" name="maxAge" th:value="${maxAge}" placeholder="e.g. 5">
+                    <label for="maxAge" class="form-label small fw-bold text-muted">Max Age (Yrs)</label>
+                    <input type="number" class="form-control" id="maxAge" name="maxAge" th:value="${maxAge}" placeholder="e.g. 5">
                 </div>
 
                 <div class="col-md-2 d-flex align-items-end gap-2">
-                    <button type="submit" class="btn btn-primary rounded-3 w-100 fw-semibold"><i class="bi bi-search me-1"></i> Filter</button>
-                    <a href="/pets" class="btn btn-outline-secondary rounded-3" title="Reset Filters"><i class="bi bi-arrow-counterclockwise"></i></a>
+                    <button type="submit" class="btn btn-coral w-100"><i class="bi bi-search me-1"></i> Filter</button>
+                    <a href="/pets" class="btn btn-outline-secondary rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;" title="Reset Filters"><i class="bi bi-arrow-counterclockwise"></i></a>
                 </div>
             </form>
         </div>
 
-        <!-- Pets Grid -->
-        <h3 class="fw-bold mb-4">Available Pets (<span th:text="${#lists.size(pets)}">0</span>)</h3>
+        <!-- Pets Grid Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="font-heading fw-bold mb-0">Available Companions (<span th:text="${#lists.size(pets)}">0</span>)</h3>
+        </div>
 
         <div class="row g-4">
             <div th:each="pet : ${pets}" class="col-md-6 col-lg-3">
-                <div class="card card-custom h-100 bg-white">
-                    <div class="position-relative" style="height: 220px; overflow: hidden;">
-                        <img th:src="${pet.photoPath}" class="w-100 h-100 object-fit-cover" th:alt="${pet.name}">
-                        <span class="position-absolute top-0 end-0 m-3 badge bg-primary pet-badge" th:text="${pet.species}">Species</span>
+                <div class="pet-card h-100 d-flex flex-column">
+                    <div class="pet-card-img-wrapper">
+                        <img th:src="${pet.photoPath}" class="pet-card-img" th:alt="${pet.name}">
+                        <span class="species-badge" th:text="${pet.species}">Species</span>
                     </div>
-                    <div class="card-body p-4 d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <h5 class="card-title fw-bold mb-0" th:text="${pet.name}">Name</h5>
+                    <div class="card-body p-3 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <h5 class="font-heading fw-bold mb-0" th:text="${pet.name}">Name</h5>
                             <span class="badge bg-light text-dark border" th:text="${pet.gender + ' • ' + pet.age + ' yrs'}">Info</span>
                         </div>
-                        <p class="card-text text-muted small mb-1"><i class="bi bi-tag-fill me-1 text-primary"></i> <span th:text="${pet.breed}">Breed</span></p>
-                        <p class="card-text text-muted small mb-2"><i class="bi bi-geo-alt-fill me-1 text-danger"></i> <span th:text="${pet.location}">Location</span></p>
-                        <p class="card-text text-secondary small flex-grow-1 text-truncate" th:text="${pet.description}">Desc...</p>
+                        <p class="text-muted small mb-1"><i class="bi bi-tag-fill me-1" style="color: var(--secondary-teal);"></i> <span th:text="${pet.breed}">Breed</span></p>
+                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill me-1" style="color: var(--primary-coral);"></i> <span th:text="${pet.location}">Location</span></p>
+                        <p class="text-secondary small flex-grow-1 text-truncate" th:text="${pet.description}">Desc...</p>
 
                         <div class="pt-3 border-top mt-auto">
-                            <a th:href="@{'/pets/' + ${pet.id}}" class="btn btn-primary rounded-pill w-100 fw-semibold">View Details</a>
+                            <a th:href="@{'/pets/' + ${pet.id}}" class="btn btn-coral w-100">Meet <span th:text="${pet.name}">Pet</span> 🐾</a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div th:if="${#lists.isEmpty(pets)}" class="col-12 text-center py-5">
-                <div class="py-4">
-                    <i class="bi bi-search fs-1 text-muted"></i>
-                    <h5 class="fw-bold mt-3">No matching pets found</h5>
-                    <p class="text-muted">Try adjusting your search criteria or clearing filters.</p>
-                    <a href="/pets" class="btn btn-outline-primary rounded-pill px-4">Clear All Filters</a>
+            <div th:if="${#lists.isEmpty(pets)}" class="col-12">
+                <div class="empty-state">
+                    <i class="bi bi-search empty-state-icon"></i>
+                    <h4 class="font-heading fw-bold">No pets here yet — check back soon! 🐾</h4>
+                    <p class="text-muted mb-3">Try adjusting your search criteria or clearing active filters.</p>
+                    <a href="/pets" class="btn btn-outline-coral">Clear All Filters</a>
                 </div>
             </div>
         </div>
